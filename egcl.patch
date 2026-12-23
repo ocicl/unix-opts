@@ -1,0 +1,32 @@
+From 44afd413d0da0bb281b92e56c54d5f36c4af692f Mon Sep 17 00:00:00 2001
+From: Anthony Green <green@moxielogic.com>
+Date: Wed, 23 Dec 2026 08:41:17 -0500
+Subject: [PATCH] Add support for Evergreen Common Lisp (EGCL)
+
+---
+ unix-opts.lisp | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/unix-opts.lisp b/unix-opts.lisp
+index 5f58c85..172c6ea 100644
+--- a/unix-opts.lisp
++++ b/unix-opts.lisp
+@@ -245,6 +245,7 @@ the program as first elements of the list. Portable across implementations."
+   #+clozure   ccl:*command-line-argument-list*
+   #+cmu       extensions:*command-line-words*
+   #+ecl       (ext:command-args)
++  #+egcl      (egcl-ext:raw-command-line-arguments)
+   #+gcl       si:*command-args*
+   #+lispworks system:*line-arguments-list*
+   #+sbcl      sb-ext:*posix-argv*)
+@@ -606,6 +607,7 @@ The output goes to STREAM."
+   #+cmu       (unix:unix-exit status)
+   #+ccl       (ccl:quit status)
+   #+ecl       (ext:quit status)
++  #+egcl      (egcl-ext:exit :code status)
+   #+clisp     (ext:exit status)
+   #+abcl      (extensions:exit :status status)
+   #+allegro   (excl:exit status :quiet t)
+-- 
+2.56.1
+

@@ -9,7 +9,7 @@ https://github.com/libre-man/unix-opts/pull/39 is merged.
 
 |---------+------------------------------------------------|
 | source  | git:https://github.com/libre-man/unix-opts.git |
-| commit  | 0e61f34                                        |
+| commit  | bce45b4                                        |
 | systems | unix-opts                                      |
 |---------+------------------------------------------------|
    
